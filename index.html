@@ -502,7 +502,34 @@ h1 {
         transition-duration: .01ms !important;
     }
 }
+.firma {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    opacity: 0.65;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    color: white;
+
+    pointer-events: none;
+}
+
+.firma img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.8;
+    filter: grayscale(100%);
+    border: 1px solid rgba(255,255,255,0.6);
+}
 </style>
 </head>
 
@@ -884,6 +911,9 @@ async function start() {
 start();
 
 </script>
-
+<div class="firma">
+    <img src="firma.jpg" alt="Autor">
+    <span>Lo ha hecho este :)</span>
+</div>
 </body>
 </html>

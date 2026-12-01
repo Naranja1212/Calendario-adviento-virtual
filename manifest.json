@@ -1,0 +1,16 @@
+{
+  "name": "Pa MINIÑA PESOSA",
+  "short_name": "MINIÑA ❤️",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#650d20",
+  "theme_color": "#650d20",
+  "icons": [
+    {
+      "src": "admin.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

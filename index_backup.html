@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pa MINIÑA PESOSA ✨✨✨</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 14px 45px;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    background:
+        radial-gradient(circle at top, #a8324b 0%, transparent 45%),
+        linear-gradient(145deg, #650d20, #a71935 55%, #410817);
+}
+
+h1 {
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 12px 0 8px;
+    text-shadow: 0 3px 12px #35000c;
+}
+
+.subtitle { opacity: .9; }
+
+.counter {
+    display: inline-block;
+    margin: 15px auto 25px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #ffffff20;
+    border: 1px solid #ffffff50;
+}
+
+.calendar {
+    width: min(100%, 760px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: clamp(65px, 10vw, 90px);
+    gap: 9px;
+}
+
+.door {
+    position: relative;
+    min-width: 0;
+    border: 2px solid #ffffffa0;
+    border-radius: 8px 8px 13px 13px;
+    color: #61202b;
+    font-size: clamp(17px, 3vw, 25px);
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 5px 10px #30000c70;
+    transition: transform .25s;
+}
+
+.door:nth-child(6n+1) { background: #ffd1d8; }
+.door:nth-child(6n+2) { background: #f7a8b8; }
+.door:nth-child(6n+3) { background: #ffe0bd; }
+.door:nth-child(6n+4) { background: #f4c4d7; }
+.door:nth-child(6n+5) { background: #ffc0c0; }
+.door:nth-child(6n) { background: #f6d5bd; }
+
+.door::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48%;
+    background: #ffffff45;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.door::after {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    top: 57%;
+    transform: translate(-50%, -50%);
+    color: #a52b49;
+}
+
+.door span {
+    position: relative;
+    z-index: 2;
+}
+
+.door:hover { transform: translateY(-4px) rotate(-2deg); }
+
+.door.big { grid-column: span 2; }
+
+.door.open {
+    border-color: #ffe5a0;
+    box-shadow: 0 0 12px #ffcf7a90;
+}
+
+.message {
+    width: min(92%, 500px);
+    margin: 25px auto;
+    padding: 18px;
+    background: #ffffff20;
+    border: 1px solid #ffffff50;
+    border-radius: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.message img,
+.message video {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.message audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.admin-box {
+    width: min(95%, 550px);
+    margin: 35px auto;
+    padding: 20px;
+    background: #400817cc;
+    border: 1px solid #ffffff50;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.admin-box h2 { text-align: center; }
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    margin: 9px 0 15px;
+    padding: 12px;
+    border: 1px solid #ffffff60;
+    border-radius: 9px;
+    background: #ffffffed;
+    color: #38101b;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button.action {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #ffd1d8;
+    color: #581526;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button.action:hover { background: white; }
+
+.admin-day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+.admin-day span { flex: 1; }
+
+.status { font-size: 13px; opacity: .85; }
+
+.hidden { display: none; }
+
+@media (max-width: 550px) {
+    body { padding: 20px 10px 35px; }
+
+    .calendar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(65px, 19vw, 90px);
+        gap: 7px;
+    }
+
+    .door { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Pa MINIÑA PESOSA ✨✨✨</h1>
+<div class="subtitle">24 sorpresitas para alguien muy especial ❤️</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="message" id="message">
+    Selecciona un sobre para descubrir qué esconde... 💌
+</div>
+
+<!-- ADMINISTRACIÓN -->
+
+<script>
+// ======================================
+// CONFIGURACIÓN DE SUPABASE
+// ======================================
+
+const SUPABASE_URL = "https://kthbliplpneullujlfgl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hSvriaiXaQCYyGU8pzeqZQ_oaCGB4n0";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ======================================
+// ELEMENTOS
+// ======================================
+
+const calendar = document.getElementById("calendar");
+const message = document.getElementById("message");
+let doors = [];
+
+// ======================================
+// CONTADOR
+// ======================================
+
+function updateCounter() {
+    const now = new Date();
+    const christmas = new Date(now.getFullYear(), 11, 25);
+
+    const days = Math.max(
+        0,
+        Math.ceil((christmas - now) / 86400000)
+    );
+
+    document.getElementById("counter").textContent =
+        `🎄 Faltan ${days} días para Navidad 🎄`;
+}
+
+updateCounter();
+
+// ======================================
+// CARGAR SOBRES
+// ======================================
+
+async function loadDoors() {
+    const { data, error } = await db
+        .from("doors")
+        .select("*")
+        .order("day");
+
+    if (error) {
+        console.error(error);
+        message.textContent =
+            "No se han podido cargar los sobres. Comprueba la conexión.";
+        return;
+    }
+
+    doors = data || [];
+
+    renderCalendar();
+
+    
+}
+
+function renderCalendar() {
+    calendar.innerHTML = "";
+
+    for (let day = 1; day <= 24; day++) {
+        const door = doors.find(d => d.day === day);
+
+        const button = document.createElement("button");
+        button.className = "door";
+
+        if ([3, 6, 12, 18, 21, 24].includes(day)) {
+            button.classList.add("big");
+        }
+
+        if (door && door.unlocked) {
+            button.classList.add("open");
+        }
+
+        const number = document.createElement("span");
+        number.textContent = day;
+        button.appendChild(number);
+
+        button.addEventListener("click", () => openDoor(day));
+
+        calendar.appendChild(button);
+    }
+}
+
+// ======================================
+// ABRIR SOBRE
+// ======================================
+
+async function openDoor(day) {
+    const door = doors.find(d => d.day === day);
+
+    if (!door || !door.unlocked) {
+        message.textContent =
+            "Este sobre todavía está cerrado... ❤️";
+        return;
+    }
+
+    message.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = door.title || `Día ${day}`;
+
+    const content = document.createElement("p");
+    content.textContent = door.content || "";
+
+    message.append(title, content);
+
+    if (door.media_path) {
+        const { data, error } = await db.storage
+            .from("surprises")
+            .createSignedUrl(door.media_path, 3600);
+
+        if (error) {
+            console.error(error);
+            content.textContent +=
+                "\nNo se ha podido cargar el archivo.";
+            return;
+        }
+
+        const url = data.signedUrl;
+        let media;
+
+        if (door.media_type === "image") {
+            media = document.createElement("img");
+            media.src = url;
+        } else if (door.media_type === "video") {
+            media = document.createElement("video");
+            media.src = url;
+            media.controls = true;
+        } else if (door.media_type === "audio") {
+            media = document.createElement("audio");
+            media.src = url;
+            media.controls = true;
+        } else {
+            media = document.createElement("a");
+            media.href = url;
+            media.target = "_blank";
+            media.textContent = "Abrir archivo";
+        }
+
+        message.appendChild(media);
+    }
+}
+
+
+// ======================================
+// INICIAR
+// ======================================
+
+async function start() {
+    if (
+        SUPABASE_URL.includes("PEGA_AQUI") ||
+        SUPABASE_KEY.includes("PEGA_AQUI")
+    ) {
+        message.textContent =
+            "Primero tienes que configurar la conexión con Supabase.";
+        return;
+    }
+
+    await loadDoors();
+
+    const { data } = await db.auth.getSession();
+
+    if (data.session) {
+        await checkAdmin();
+    }
+}
+
+async function start() {
+    if (
+        SUPABASE_URL.includes("PEGA_AQUI") ||
+        SUPABASE_KEY.includes("PEGA_AQUI")
+    ) {
+        message.textContent =
+            "Primero tienes que configurar la conexión con Supabase.";
+        return;
+    }
+
+    await loadDoors();
+}
+
+start();
+</script>
+
+</body>
+</html>

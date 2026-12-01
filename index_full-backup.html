@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#650d20">
+<title>Pa MINIÑA PESOSA ✨✨✨</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #f9d99a;
+    --pink: #ffd1d8;
+    --dark-red: #410817;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 14px 50px;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #bd526b 0%, transparent 48%),
+        radial-gradient(circle at 10% 70%, #85152e55, transparent 35%),
+        linear-gradient(145deg, #650d20, #a71935 55%, #410817);
+
+    background-attachment: fixed;
+}
+
+/* ENCABEZADO */
+
+header {
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1s ease both;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(27px, 5vw, 43px);
+    margin: 15px 0 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 15px #35000c;
+}
+
+.subtitle {
+    color: #ffe4e8;
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+.decorative-line {
+    width: 100px;
+    height: 1px;
+    margin: 17px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* CONTADOR */
+
+.counter {
+    display: inline-block;
+    margin: 13px auto 28px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: #ffffff13;
+    border: 1px solid #f9d99a65;
+    color: #ffe6b5;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px #30000c30;
+}
+
+/* CALENDARIO */
+
+.calendar {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 760px);
+    margin: auto;
+    display: grid;
+
+    /* SIEMPRE 4 COLUMNAS */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-auto-rows: clamp(65px, 10vw, 90px);
+    gap: 10px;
+}
+
+.door {
+    position: relative;
+    min-width: 0;
+    border: 1px solid #ffffffb0;
+    border-radius: 9px 9px 14px 14px;
+    color: #61202b;
+    font-size: clamp(17px, 3vw, 25px);
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 12px #30000c70,
+        inset 0 1px 5px #ffffff90;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+
+    opacity: 0;
+    animation: doorAppear .65s ease forwards;
+}
+
+/* ENTRADA PROGRESIVA */
+
+.door:nth-child(1) { animation-delay: .04s; }
+.door:nth-child(2) { animation-delay: .08s; }
+.door:nth-child(3) { animation-delay: .12s; }
+.door:nth-child(4) { animation-delay: .16s; }
+.door:nth-child(5) { animation-delay: .20s; }
+.door:nth-child(6) { animation-delay: .24s; }
+.door:nth-child(7) { animation-delay: .28s; }
+.door:nth-child(8) { animation-delay: .32s; }
+.door:nth-child(9) { animation-delay: .36s; }
+.door:nth-child(10) { animation-delay: .40s; }
+.door:nth-child(11) { animation-delay: .44s; }
+.door:nth-child(12) { animation-delay: .48s; }
+.door:nth-child(13) { animation-delay: .52s; }
+.door:nth-child(14) { animation-delay: .56s; }
+.door:nth-child(15) { animation-delay: .60s; }
+.door:nth-child(16) { animation-delay: .64s; }
+.door:nth-child(17) { animation-delay: .68s; }
+.door:nth-child(18) { animation-delay: .72s; }
+.door:nth-child(19) { animation-delay: .76s; }
+.door:nth-child(20) { animation-delay: .80s; }
+.door:nth-child(21) { animation-delay: .84s; }
+.door:nth-child(22) { animation-delay: .88s; }
+.door:nth-child(23) { animation-delay: .92s; }
+.door:nth-child(24) { animation-delay: .96s; }
+
+/* COLORES */
+
+.door:nth-child(6n+1) { background: linear-gradient(145deg, #ffe1e5, #f7b7c3); }
+.door:nth-child(6n+2) { background: linear-gradient(145deg, #ffd1dc, #ed9eaf); }
+.door:nth-child(6n+3) { background: linear-gradient(145deg, #fff0dc, #f4cba9); }
+.door:nth-child(6n+4) { background: linear-gradient(145deg, #ffe1eb, #eab3c8); }
+.door:nth-child(6n+5) { background: linear-gradient(145deg, #ffdddd, #f0aeb3); }
+.door:nth-child(6n) { background: linear-gradient(145deg, #ffebd9, #e9c2a8); }
+
+/* BRILLO SUPERIOR */
+
+.door::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48%;
+    background: #ffffff55;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* CORAZÓN */
+
+.door::after {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    top: 59%;
+    transform: translate(-50%, -50%);
+    color: #a52b49;
+    font-size: .9em;
+    transition: .3s ease;
+}
+
+.door span {
+    position: relative;
+    z-index: 2;
+}
+
+/* DISTRIBUCIÓN DE CASILLAS */
+
+/* Casillas especiales de 2 columnas */
+.door.big {
+    grid-column: span 2;
+}
+
+/* Días 12 y 24: ancho completo */
+.door[data-day="12"],
+.door[data-day="24"] {
+    grid-column: span 4;
+}
+    
+/* Días que ocupan 3 columnas */
+.door[data-day="8"],
+.door[data-day="17"] {
+    grid-column: span 3;
+}
+/* EFECTO AL PASAR EL RATÓN */
+
+@media (hover: hover) {
+    .door:hover {
+        transform: translateY(-5px) scale(1.025);
+        box-shadow: 0 10px 22px #22000a80;
+        filter: brightness(1.05);
+    }
+}
+
+/* SOBRES ABIERTOS */
+
+.door.open {
+    border: 2px solid var(--gold);
+    box-shadow:
+        0 0 9px #ffdc92a0,
+        0 0 22px #ffdc9240,
+        inset 0 0 12px #ffffff70;
+}
+
+.door.open::after {
+    color: #a66a21;
+    text-shadow: 0 0 7px #fff2c2;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.door:active {
+    transform: scale(.93);
+}
+
+/* MENSAJE */
+
+.message {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 500px);
+    margin: 30px auto;
+    padding: 22px;
+
+    background: linear-gradient(145deg, #ffffff20, #ffffff0b);
+    border: 1px solid #f9d99a75;
+    border-radius: 16px;
+
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 25px #28000b35;
+    backdrop-filter: blur(8px);
+
+    transition: opacity .3s ease;
+}
+
+.message h2 {
+    color: #ffe3b1;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 25px;
+}
+
+.message p {
+    white-space: pre-wrap;
+}
+
+.message img,
+.message video {
+    display: block;
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 12px;
+    margin: 16px auto 0;
+    box-shadow: 0 5px 20px #30000c60;
+}
+
+.message audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.message a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #ffe0bd;
+}
+
+/* ANIMACIONES DEL MENSAJE */
+
+.message.show {
+    animation: messageAppear .55s ease both;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes doorAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CORAZONES DEL FONDO */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ffffff;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 10px #ffc5d5;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    15% {
+        opacity: .22;
+    }
+    80% {
+        opacity: .12;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(35deg);
+    }
+}
+
+/* CELEBRACIÓN DÍA 24 */
+
+.celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.celebration-heart {
+    position: absolute;
+    top: -30px;
+    animation: heartFall 3.5s ease-in forwards;
+    color: #ffd1dc;
+    text-shadow: 0 0 10px #ff9aaf;
+}
+
+@keyframes heartFall {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(.5);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(360deg) scale(1.2);
+    }
+}
+
+/* MÓVIL */
+
+@media (max-width: 550px) {
+    body {
+        padding: 20px 10px 35px;
+    }
+
+    .calendar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(65px, 19vw, 90px);
+        gap: 7px;
+    }
+
+    .door {
+        font-size: 18px;
+    }
+
+    .message {
+        width: 96%;
+        padding: 17px;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts" id="backgroundHearts"></div>
+<div class="celebration" id="celebration"></div>
+
+<header>
+    <h1>Pa MINIÑA PESOSA ✨✨✨</h1>
+    <div class="subtitle">
+        24 sorpresitas para alguien muy especial ❤️
+    </div>
+    <div class="decorative-line"></div>
+</header>
+
+<div class="counter" id="counter"></div>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="message" id="message">
+    Selecciona un sobre para descubrir qué esconde... 💌
+</div>
+
+<script>
+
+// CONFIGURACIÓN DE SUPABASE
+
+const SUPABASE_URL = "https://kthbliplpneullujlfgl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hSvriaiXaQCYyGU8pzeqZQ_oaCGB4n0";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ELEMENTOS
+
+const calendar = document.getElementById("calendar");
+const message = document.getElementById("message");
+const celebration = document.getElementById("celebration");
+
+let doors = [];
+
+// CONTADOR
+
+function updateCounter() {
+    const now = new Date();
+    const christmas = new Date(now.getFullYear(), 11, 25);
+
+    const days = Math.max(
+        0,
+        Math.ceil((christmas - now) / 86400000)
+    );
+
+    document.getElementById("counter").textContent =
+        `🎄 Faltan ${days} días para Navidad 🎄`;
+}
+
+updateCounter();
+
+// CORAZONES DEL FONDO
+
+function createBackgroundHearts() {
+    const container = document.getElementById("backgroundHearts");
+
+    for (let i = 0; i < 13; i++) {
+        const heart = document.createElement("span");
+
+        heart.className = "floating-heart";
+        heart.textContent = "♥";
+
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (10 + Math.random() * 13) + "px";
+        heart.style.animationDuration = (13 + Math.random() * 15) + "s";
+        heart.style.animationDelay = (Math.random() * 15) + "s";
+
+        container.appendChild(heart);
+    }
+}
+
+// CELEBRACIÓN ESPECIAL
+
+function celebrateDay24() {
+    celebration.innerHTML = "";
+
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("span");
+
+        heart.className = "celebration-heart";
+        heart.textContent = Math.random() > .5 ? "♥" : "♡";
+
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (15 + Math.random() * 22) + "px";
+        heart.style.animationDelay = (Math.random() * 1.5) + "s";
+
+        celebration.appendChild(heart);
+    }
+
+    setTimeout(() => {
+        celebration.innerHTML = "";
+    }, 5500);
+}
+
+// ANIMAR MENSAJE
+
+function animateMessage() {
+    message.classList.remove("show");
+
+    void message.offsetWidth;
+
+    message.classList.add("show");
+}
+
+// CARGAR SOBRES
+
+async function loadDoors() {
+    const { data, error } = await db
+        .from("doors")
+        .select("*")
+        .order("day");
+
+    if (error) {
+        console.error(error);
+
+        message.textContent =
+            "No se han podido cargar los sobres. Comprueba la conexión.";
+
+        return;
+    }
+
+    doors = data || [];
+
+    renderCalendar();
+}
+
+// DIBUJAR CALENDARIO
+
+function renderCalendar() {
+    calendar.innerHTML = "";
+
+    for (let day = 1; day <= 24; day++) {
+        const door = doors.find(d => Number(d.day) === day);
+
+        const button = document.createElement("button");
+
+        button.className = "door";
+        button.dataset.day = day;
+        button.setAttribute("aria-label", `Sobre del día ${day}`);
+
+        // Especiales de dos columnas
+        if ([3, 5, 8, 9, 15, 17, 19, 21].includes(day)) {
+            button.classList.add("big");
+        }
+
+        // Los días 12 y 24 ocupan las cuatro columnas
+        if (day === 12 || day === 24) {
+            button.classList.add("full");
+        }
+
+        if (door && door.unlocked) {
+            button.classList.add("open");
+        }
+
+        const number = document.createElement("span");
+        number.textContent = day;
+
+        button.appendChild(number);
+
+        button.addEventListener("click", () => openDoor(day));
+
+        calendar.appendChild(button);
+    }
+}
+
+// ABRIR SOBRE
+
+async function openDoor(day) {
+    const door = doors.find(d => Number(d.day) === day);
+
+    if (!door || !door.unlocked) {
+        message.innerHTML = "";
+
+        const text = document.createElement("p");
+        text.textContent = "Este sobre todavía está cerrado... ❤️";
+
+        message.appendChild(text);
+        animateMessage();
+
+        return;
+    }
+
+    message.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = door.title || `Día ${day}`;
+
+    const content = document.createElement("p");
+    content.textContent = door.content || "";
+
+    message.append(title, content);
+
+    animateMessage();
+
+    if (day === 24) {
+        celebrateDay24();
+    }
+
+    if (!door.media_path) return;
+
+    const loading = document.createElement("p");
+    loading.textContent = "Preparando tu sorpresa... ❤️";
+    message.appendChild(loading);
+
+    const { data, error } = await db.storage
+        .from("surprises")
+        .createSignedUrl(door.media_path, 3600);
+
+    loading.remove();
+
+    if (error) {
+        console.error(error);
+
+        const errorText = document.createElement("p");
+        errorText.textContent = "No se ha podido cargar el archivo.";
+
+        message.appendChild(errorText);
+        return;
+    }
+
+    const url = data.signedUrl;
+    let media;
+
+    if (door.media_type === "image") {
+        media = document.createElement("img");
+        media.src = url;
+        media.alt = "Sorpresa especial";
+    }
+
+    else if (door.media_type === "video") {
+        media = document.createElement("video");
+        media.src = url;
+        media.controls = true;
+        media.playsInline = true;
+    }
+
+    else if (door.media_type === "audio") {
+        media = document.createElement("audio");
+        media.src = url;
+        media.controls = true;
+    }
+
+    else {
+        media = document.createElement("a");
+        media.href = url;
+        media.target = "_blank";
+        media.rel = "noopener noreferrer";
+        media.textContent = "Abrir archivo";
+    }
+
+    message.appendChild(media);
+}
+
+// INICIAR
+
+async function start() {
+    createBackgroundHearts();
+
+    message.textContent =
+        "Preparando las sorpresitas... ❤️";
+
+    await loadDoors();
+}
+
+start();
+
+</script>
+
+</body>
+</html>

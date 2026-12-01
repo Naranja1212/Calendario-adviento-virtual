@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MINIÑA ❤️">
+<meta name="apple-mobile-web-app-title" content="MI FLAQUITA ❤️">
 <title>PA MI FLAQUITA ✨✨✨</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -512,9 +512,9 @@ h1 {
 <div class="celebration" id="celebration"></div>
 
 <header>
-    <h1>Pa MINIÑA PESOSA ✨✨✨</h1>
+    <h1>Pa MI FLAQUITA ✨✨✨</h1>
     <div class="subtitle">
-        24 sorpresitas pa miniña pesositaaa ❤️
+        24 sorpresitas pa mi flaquita ❤️
     </div>
     <div class="decorative-line"></div>
 </header>
@@ -522,7 +522,7 @@ h1 {
 <div class="counter" id="counter"></div>
 
 <div class="message" id="message">
-    Selecciona un sobre para descubrir qué esconde :3 💌
+    Selecciona un sobre para descubrir qué esconde 💌
 </div>
 
 <div class="calendar" id="calendar"></div>
@@ -558,16 +558,8 @@ function updateCounter() {
         Math.ceil((christmas - now) / 86400000)
     );
 
-   const birthday = new Date(now.getFullYear(), 11, 12);
-
-const daysBirthday = Math.max(
-    0,
-    Math.ceil((birthday - now) / 86400000)
-);
-
 document.getElementById("counter").innerHTML =
-    `🎂 Faltan ${daysBirthday} días para tu cumple 🎂<br>
-     🎄 Faltan ${days} días para Navidad 🎄`;
+    `🎄 Faltan ${days} días para Navidad 🎄`;
 }
 updateCounter();
 
